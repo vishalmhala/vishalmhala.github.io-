@@ -151,3 +151,33 @@
 .carousel-btn:active {
   transform: translateY(0);
 }
+
+/* ===== Case Study Tabs ===== */
+.cs-tabs {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.cs-tab {
+  display: inline-block;
+  padding: 6px 2px 10px;
+  margin-bottom: -2px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-secondary);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.cs-tab:hover {
+  color: var(--color-text-primary);
+}
+
+.cs-tab.active {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}

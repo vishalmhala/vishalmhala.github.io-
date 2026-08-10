@@ -166,6 +166,123 @@
     color: #64748B;
     line-height: 1.65;
   }
+
+  /* ── Design Gallery Carousel ── */
+  .gallery-carousel {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .gallery-track-wrap {
+    overflow: hidden;
+  }
+  .gallery-track {
+    display: flex;
+    align-items: flex-start;
+    transition: transform 0.4s ease;
+  }
+  .gallery-slide {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    padding: 0 4px;
+  }
+  .gallery-slide-head {
+    margin: 0 0 20px;
+    text-align: center;
+  }
+  .gallery-slide img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16/10;
+    object-fit: contain;
+    margin: 0 0 20px;
+  }
+  .gallery-slide-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #C08010;
+    margin: 0 0 10px;
+  }
+  .gallery-slide-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0;
+    line-height: 1.35;
+  }
+  .gallery-slide-desc {
+    font-size: 13px;
+    color: #64748B;
+    line-height: 1.65;
+    margin: 0;
+    text-align: center;
+  }
+  .gallery-arrow {
+    position: absolute;
+    top: 40%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #94A3B8;
+    background: #fff;
+    color: #0F172A;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: box-shadow 0.2s;
+  }
+  .gallery-arrow:hover { box-shadow: 0 4px 12px rgba(15,23,42,0.15); }
+  .gallery-arrow-prev { left: -56px; }
+  .gallery-arrow-next { right: -56px; }
+  .gallery-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .gallery-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #CBD5E1;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+  .gallery-dot.is-active { background: #C08010; }
+  .gallery-counter {
+    text-align: center;
+    font-size: 12px;
+    color: #64748B;
+    margin-top: 10px;
+  }
+  @media (max-width: 1000px) {
+    .gallery-arrow-prev { left: 8px; }
+    .gallery-arrow-next { right: 8px; }
+  }
+
+  /* ── Top band nav ── */
+  .topband-link {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-accent);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    padding-bottom: 3px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .topband-link.is-active {
+    color: #0F172A;
+    font-weight: 700;
+    border-bottom-color: var(--color-accent);
+  }
 </style>
 </head>
 <body>
@@ -175,16 +292,18 @@
     Vishal Mhala  
     <p>Senior Product Designer | AI-Powered Enterprise Workflow | Human-AI Collaboration | Agentic Systems</p>
   </div>
-  <div class="button-container" style="display:flex; align-items:center; gap:0;">
-    <a href="#section-ican" style="font-size:15px; font-weight:500; color:var(--color-accent); text-decoration:none; letter-spacing:0.01em;">I Can</a>
+  <div class="button-container" id="topbandNav" style="display:flex; align-items:center; gap:0;">
+    <a href="#section-ican" class="topband-link is-active">I Can</a>
     <span style="color:var(--color-border); font-size:15px; padding:0 16px;">|</span>
-    <a href="#section-thinking" style="font-size:15px; font-weight:500; color:var(--color-accent); text-decoration:none; letter-spacing:0.01em;">UX &amp; PM Thinking</a>
+    <a href="#section-thinking" class="topband-link">UX &amp; PM Thinking</a>
     <span style="color:var(--color-border); font-size:15px; padding:0 16px;">|</span>
-    <a href="#section-aithinking" style="font-size:15px; font-weight:500; color:var(--color-accent); text-decoration:none; letter-spacing:0.01em;">AI Thinking &amp; Tool</a>
+    <a href="#section-aithinking" class="topband-link">AI Thinking &amp; Tool</a>
     <span style="color:var(--color-border); font-size:15px; padding:0 16px;">|</span>
-    <a href="#section-casestudies" style="font-size:15px; font-weight:500; color:var(--color-accent); text-decoration:none; letter-spacing:0.01em;">Case Studies</a>
+    <a href="#section-casestudies" class="topband-link">Case Studies</a>
     <span style="color:var(--color-border); font-size:15px; padding:0 16px;">|</span>
-    <a href="#section-beyond" style="font-size:15px; font-weight:500; color:var(--color-accent); text-decoration:none; letter-spacing:0.01em;">Design Review</a>
+    <a href="#section-gallery" class="topband-link">Design Gallery</a>
+    <span style="color:var(--color-border); font-size:15px; padding:0 16px;">|</span>
+    <a href="#section-beyond" class="topband-link">Design Review</a>
   </div>
 </div>
 
@@ -366,7 +485,7 @@
       <a href="PLEXOS Case Study.html" style="text-decoration:none; display:flex;">
         <div style="border:1px solid #94A3B8; border-radius:10px; overflow:hidden; transition:box-shadow 0.2s; display:flex; flex-direction:column; width:100%;" onmouseover="this.style.boxShadow='0 4px 16px rgba(15,23,42,0.10)'" onmouseout="this.style.boxShadow='none'">
           <div style="padding:28px; flex:1;">
-            <p style="font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#C08010; margin:0 0 10px;">Energy Analytics</p>
+            <p style="font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#C08010; margin:0 0 10px;">Energy Analytics</p>
             <h3 style="font-size:17px; font-weight:700; color:#0F172A; margin:0 0 10px; line-height:1.35;">PLEXOS Case Study</h3>
             <p style="font-size:13px; color:#64748B; line-height:1.65; margin:0 0 20px;">Designing an analytics platform for energy market modelling and dispatch optimisation across complex datasets.</p>
             <span style="font-size:12px; font-weight:600; color:#C08010; letter-spacing:0.04em;">View Case Study →</span>
@@ -381,7 +500,7 @@
       <a href="Merck Case Study.html" style="text-decoration:none; display:flex;">
         <div style="border:1px solid #94A3B8; border-radius:10px; overflow:hidden; transition:box-shadow 0.2s; display:flex; flex-direction:column; width:100%;" onmouseover="this.style.boxShadow='0 4px 16px rgba(15,23,42,0.10)'" onmouseout="this.style.boxShadow='none'">
           <div style="padding:28px; flex:1;">
-            <p style="font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#C08010; margin:0 0 10px;">Healthcare</p>
+            <p style="font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#C08010; margin:0 0 10px;">Healthcare</p>
             <h3 style="font-size:17px; font-weight:700; color:#0F172A; margin:0 0 10px; line-height:1.35;">Merck Case Study</h3>
             <p style="font-size:13px; color:#64748B; line-height:1.65; margin:0 0 20px;">Redesigning VaccineIQ — a field management tool enabling Merck reps to track vaccination contracts and performance.</p>
             <span style="font-size:12px; font-weight:600; color:#C08010; letter-spacing:0.04em;">View Case Study →</span>
@@ -396,7 +515,7 @@
       <a href="Amgen Case Study.html" style="text-decoration:none; display:flex;">
         <div style="border:1px solid #94A3B8; border-radius:10px; overflow:hidden; transition:box-shadow 0.2s; display:flex; flex-direction:column; width:100%;" onmouseover="this.style.boxShadow='0 4px 16px rgba(15,23,42,0.10)'" onmouseout="this.style.boxShadow='none'">
           <div style="padding:28px; flex:1;">
-            <p style="font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#C08010; margin:0 0 10px;">Pharmaceutical Analytics</p>
+            <p style="font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#C08010; margin:0 0 10px;">Pharmaceutical Analytics</p>
             <h3 style="font-size:17px; font-weight:700; color:#0F172A; margin:0 0 10px; line-height:1.35;">Amgen Case Study</h3>
             <p style="font-size:13px; color:#64748B; line-height:1.65; margin:0 0 20px;">Designing an enterprise sales intelligence dashboard unifying pharmaceutical data across hierarchy — from C-suite to field reps.</p>
             <span style="font-size:12px; font-weight:600; color:#C08010; letter-spacing:0.04em;">View Case Study →</span>
@@ -408,6 +527,154 @@
       </a>
 
     </div>
+  </div>
+</div>
+
+<!-- Design Gallery Section -->
+<div id="section-gallery" style="background:#F8FAFC; padding:60px 0 80px;">
+  <div style="width:1350px; max-width:100%; margin:0 auto; padding:0 32px;">
+    <p style="font-size:14px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#0F172A; margin-bottom:32px;">Design Gallery</p>
+
+    <div class="gallery-carousel">
+      <div class="gallery-track-wrap">
+        <div class="gallery-track" id="galleryTrack">
+
+          <div class="gallery-slide">
+            <div class="gallery-slide-head">
+              <p class="gallery-slide-tag">Enterprise Web Dashboard &middot; Data Visualization</p>
+              <h3 class="gallery-slide-title">01. Vyndaqel CM — Market Access Intelligence Dashboard</h3>
+            </div>
+            <img src="images/UI Gallery/Picture1.png" alt="Vyndaqel CM — Market Access Intelligence Dashboard">
+            <p class="gallery-slide-desc">A multi-region market access dashboard that lets pharma stakeholders drill from global archetypes down to country-level pricing and reimbursement status in three clicks.</p>
+          </div>
+
+          <div class="gallery-slide">
+            <div class="gallery-slide-head">
+              <p class="gallery-slide-tag">Tablet App &middot; Usage Analytics</p>
+              <h3 class="gallery-slide-title">02. C-SCOR Usage Statistics — Field Analytics for iPad</h3>
+            </div>
+            <img src="images/UI Gallery/Picture2.png" alt="C-SCOR Usage Statistics — Field Analytics for iPad">
+            <p class="gallery-slide-desc">A role-based analytics experience for field teams to track application adoption across HQ, region, district, and rep levels, optimized for touch on iPad.</p>
+          </div>
+
+          <div class="gallery-slide">
+            <div class="gallery-slide-head">
+              <p class="gallery-slide-tag">Tablet App &middot; Sales Enablement</p>
+              <h3 class="gallery-slide-title">03. Pre-Call &amp; Performance Cards — Pharma Sales Rep Toolkit</h3>
+            </div>
+            <img src="images/UI Gallery/Picture3.png" alt="Pre-Call & Performance Cards — Pharma Sales Rep Toolkit">
+            <p class="gallery-slide-desc">A pre-call planning and performance-tracking tool giving field reps instant context on a physician before a visit, and their own KPI standing after.</p>
+          </div>
+
+          <div class="gallery-slide">
+            <div class="gallery-slide-head">
+              <p class="gallery-slide-tag">Web Dashboard &middot; Operational Analytics</p>
+              <h3 class="gallery-slide-title">04. Melco Dealer Productivity Report</h3>
+            </div>
+            <img src="images/UI Gallery/Picture4.png" alt="Melco Dealer Productivity Report">
+            <p class="gallery-slide-desc">A strategy-and-analytics reporting tool comparing dealer hand-speed performance across properties and time periods, separating trend lines from a dense variance table.</p>
+          </div>
+
+          <div class="gallery-slide">
+            <div class="gallery-slide-head">
+              <p class="gallery-slide-tag">Consumer Website &middot; Content &amp; Commerce</p>
+              <h3 class="gallery-slide-title">05. Alka-Seltzer Plus — Cold &amp; Flu Consumer Web Experience</h3>
+            </div>
+            <img src="images/UI Gallery/Picture5.png" alt="Alka-Seltzer Plus — Cold & Flu Consumer Web Experience">
+            <p class="gallery-slide-desc">A symptom-first shopping journey helping consumers self-identify between cold and flu before recommending the right product line.</p>
+          </div>
+
+          <div class="gallery-slide">
+            <div class="gallery-slide-head">
+              <p class="gallery-slide-tag">Corporate Website &middot; Information Architecture</p>
+              <h3 class="gallery-slide-title">06. Suzlon Energy — Corporate Website Redesign</h3>
+            </div>
+            <img src="images/UI Gallery/Picture6.png" alt="Suzlon Energy — Corporate Website Redesign">
+            <p class="gallery-slide-desc">A redesign of Suzlon's corporate site to modernize navigation and better surface investor and press content for a global wind-energy audience.</p>
+          </div>
+
+          <div class="gallery-slide">
+            <div class="gallery-slide-head">
+              <p class="gallery-slide-tag">Consumer Website &middot; Content Hub</p>
+              <h3 class="gallery-slide-title">07. Aerius (Bayer) — Allergy Relief Brand Site</h3>
+            </div>
+            <img src="images/UI Gallery/Picture7.png" alt="Aerius (Bayer) — Allergy Relief Brand Site">
+            <p class="gallery-slide-desc">A content-led brand hub for an allergy relief product, anchored by a hero guarantee message and a live pollen-count widget to drive daily return visits.</p>
+          </div>
+
+          <div class="gallery-slide">
+            <div class="gallery-slide-head">
+              <p class="gallery-slide-tag">Desktop Software &middot; Utility UI</p>
+              <h3 class="gallery-slide-title">08. System Medic 2008 — PC Utility Application UI</h3>
+            </div>
+            <img src="images/UI Gallery/Picture8.png" alt="System Medic 2008 — PC Utility Application UI">
+            <p class="gallery-slide-desc">An interface for a system-optimization utility, translating technical diagnostics into a simple traffic-light status view for non-technical users.</p>
+          </div>
+
+          <div class="gallery-slide">
+            <div class="gallery-slide-head">
+              <p class="gallery-slide-tag">Tablet App &middot; Social/Native UI</p>
+              <h3 class="gallery-slide-title">09. Twitterlator — Twitter Client for iPad</h3>
+            </div>
+            <img src="images/UI Gallery/Picture9.png" alt="Twitterlator — Twitter Client for iPad">
+            <p class="gallery-slide-desc">A multi-pane Twitter client optimized for iPad's larger canvas, letting users view timeline, mentions, and profile detail simultaneously.</p>
+          </div>
+
+          <div class="gallery-slide">
+            <div class="gallery-slide-head">
+              <p class="gallery-slide-tag">Tablet App &middot; Smart Home Control</p>
+              <h3 class="gallery-slide-title">10. Sonos Controller — Multi-Room Audio App for iPad</h3>
+            </div>
+            <img src="images/UI Gallery/Picture10.png" alt="Sonos Controller — Multi-Room Audio App for iPad">
+            <p class="gallery-slide-desc">A three-pane control interface for managing multi-room audio across up to seven zones simultaneously without losing context on what's playing elsewhere.</p>
+          </div>
+
+          <div class="gallery-slide">
+            <div class="gallery-slide-head">
+              <p class="gallery-slide-tag">Web Platform &middot; Video/Content Experience</p>
+              <h3 class="gallery-slide-title">11. Web TV Culture — French Literary Video Platform</h3>
+            </div>
+            <img src="images/UI Gallery/Picture11.png" alt="Web TV Culture — French Literary Video Platform">
+            <p class="gallery-slide-desc">A video-led content platform for author interviews and literary programming, structured around a persistent show archive and a focused video player.</p>
+          </div>
+
+          <div class="gallery-slide">
+            <div class="gallery-slide-head">
+              <p class="gallery-slide-tag">eLearning / EdTech &middot; Interactive Courseware</p>
+              <h3 class="gallery-slide-title">12. ESL Courseware — Interactive Language Learning Module</h3>
+            </div>
+            <img src="images/UI Gallery/Picture12.png" alt="ESL Courseware — Interactive Language Learning Module">
+            <p class="gallery-slide-desc">An interactive vocabulary and grammar module for adult ESL learners, using visual matching exercises and instant Check/Reset feedback.</p>
+          </div>
+
+          <div class="gallery-slide">
+            <div class="gallery-slide-head">
+              <p class="gallery-slide-tag">eLearning &middot; Branching Scenario Design</p>
+              <h3 class="gallery-slide-title">13. Strayer University — Scenario-Based Business Simulation</h3>
+            </div>
+            <img src="images/UI Gallery/Picture13.png" alt="Strayer University — Scenario-Based Business Simulation">
+            <p class="gallery-slide-desc">A scenario-based learning experience where students help a fictional persona navigate real-world parenting and business decisions across weekly modules.</p>
+          </div>
+
+          <div class="gallery-slide">
+            <div class="gallery-slide-head">
+              <p class="gallery-slide-tag">eLearning &middot; Corporate Sales Training</p>
+              <h3 class="gallery-slide-title">14. Simba — SPIN Selling Training Module</h3>
+            </div>
+            <img src="images/UI Gallery/Picture14.png" alt="Simba — SPIN Selling Training Module">
+            <p class="gallery-slide-desc">A branded e-learning module teaching field sales reps the SPIN selling methodology through a narrative field-visit scenario.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <button type="button" class="gallery-arrow gallery-arrow-prev" onclick="galleryMove(-1)" aria-label="Previous">&#8249;</button>
+      <button type="button" class="gallery-arrow gallery-arrow-next" onclick="galleryMove(1)" aria-label="Next">&#8250;</button>
+
+      <div class="gallery-dots" id="galleryDots"></div>
+      <div class="gallery-counter" id="galleryCounter"></div>
+    </div>
+
   </div>
 </div>
 
@@ -423,7 +690,7 @@
           <img src="images/design%20review/Create%20Study%20On%20Cloud%20-%20Design%20Review.png" alt="Create Study On Cloud" style="width:100%; height:100%; object-fit:cover; display:block;">
         </div>
         <div style="padding:28px;">
-          <div style="font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#C08010; margin:0 0 10px;">Design Review &middot; Apr 2025</div>
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#C08010; margin:0 0 10px;">Design Review &middot; Apr 2025</div>
           <div style="font-size:17px; font-weight:700; color:#0F172A; margin:0 0 10px; line-height:1.35;">Create Study On Cloud</div>
           <div style="font-size:13px; color:#64748B; line-height:1.65; margin:0 0 20px;">UX flow for enabling users to create predefined study structures directly from PLEXOS Cloud, with deep-linking to Marketplace Playbooks instead of duplicating templates inside Cloud.</div>
           <span style="font-size:12px; font-weight:600; color:#C08010; letter-spacing:0.04em;">View Design Review →</span>
@@ -436,7 +703,7 @@
           <img src="images/design%20review/Data%20Card%2C%20Layer%2C%20Lagend%20Design%20Review.png" alt="Data Card, Layer and Legend" style="width:100%; height:100%; object-fit:cover; display:block;">
         </div>
         <div style="padding:28px;">
-          <div style="font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#C08010; margin:0 0 10px;">Design Review &middot; Apr 2025</div>
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#C08010; margin:0 0 10px;">Design Review &middot; Apr 2025</div>
           <div style="font-size:17px; font-weight:700; color:#0F172A; margin:0 0 10px; line-height:1.35;">Data Card, Layer &amp; Legend</div>
           <div style="font-size:13px; color:#64748B; line-height:1.65; margin:0 0 20px;">End-to-end validation of Map Layering, Data Cards, Properties Panel interactions, and Show/Hide behavior — focused on achieving a single source of truth for layer visibility.</div>
           <span style="font-size:12px; font-weight:600; color:#C08010; letter-spacing:0.04em;">View Design Review →</span>
@@ -449,7 +716,7 @@
           <img src="images/design%20review/Data%20Visualization%20Panel%20on%20PRO%20Panel%20%26%20Layering%20Panel-Design%20Review.png" alt="Data Visualization Panel" style="width:100%; height:100%; object-fit:cover; display:block;">
         </div>
         <div style="padding:28px;">
-          <div style="font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#C08010; margin:0 0 10px;">Design Review &middot; Apr 2025</div>
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#C08010; margin:0 0 10px;">Design Review &middot; Apr 2025</div>
           <div style="font-size:17px; font-weight:700; color:#0F172A; margin:0 0 10px; line-height:1.35;">Data Visualization Panel</div>
           <div style="font-size:13px; color:#64748B; line-height:1.65; margin:0 0 20px;">Three design options compared for visualization controls across the Property Panel and Map Layering Panel — confirming Option 2 with controls available in both panels.</div>
           <span style="font-size:12px; font-weight:600; color:#C08010; letter-spacing:0.04em;">View Design Review →</span>
@@ -462,7 +729,7 @@
           <img src="images/design%20review/Range%20Slider%20and%20Drop%20Zeroes%20_%20Component%20Design%20Review.png" alt="Range Slider and Drop Zeroes" style="width:100%; height:100%; object-fit:cover; display:block;">
         </div>
         <div style="padding:28px;">
-          <div style="font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#C08010; margin:0 0 10px;">Design Review &middot; Apr 2025</div>
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#C08010; margin:0 0 10px;">Design Review &middot; Apr 2025</div>
           <div style="font-size:17px; font-weight:700; color:#0F172A; margin:0 0 10px; line-height:1.35;">Range Slider &amp; Drop Zeroes</div>
           <div style="font-size:13px; color:#64748B; line-height:1.65; margin:0 0 20px;">Component review of Range Slider UX, Drop Zero toggle behavior, and filter panel layout — confirming that Drop Zero and Range Slider operate as fully independent filters.</div>
           <span style="font-size:12px; font-weight:600; color:#C08010; letter-spacing:0.04em;">View Design Review →</span>
@@ -475,7 +742,7 @@
           <img src="images/design%20review/Study%20Landing%20Page%20%26%20TAG-Component%20Design%20Review.png" alt="Study Landing Page TAG Component" style="width:100%; height:100%; object-fit:cover; display:block;">
         </div>
         <div style="padding:28px;">
-          <div style="font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#C08010; margin:0 0 10px;">Design Review &middot; Apr 2025</div>
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#C08010; margin:0 0 10px;">Design Review &middot; Apr 2025</div>
           <div style="font-size:17px; font-weight:700; color:#0F172A; margin:0 0 10px; line-height:1.35;">Study Landing Page &amp; TAG — Component</div>
           <div style="font-size:13px; color:#64748B; line-height:1.65; margin:0 0 20px;">Study card states, user presence indicators, tagging flows, sorting, the activity panel, and global search — with panel overlays replacing popups for in-context actions.</div>
           <span style="font-size:12px; font-weight:600; color:#C08010; letter-spacing:0.04em;">View Design Review →</span>
@@ -488,7 +755,7 @@
           <img src="images/design%20review/Study%20Landing%20Page%20%26%20TAG-Design%20Option%20Design%20Review.png" alt="Study Landing Page Design Option" style="width:100%; height:100%; object-fit:cover; display:block;">
         </div>
         <div style="padding:28px;">
-          <div style="font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#C08010; margin:0 0 10px;">Design Review &middot; Apr 2025</div>
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#C08010; margin:0 0 10px;">Design Review &middot; Apr 2025</div>
           <div style="font-size:17px; font-weight:700; color:#0F172A; margin:0 0 10px; line-height:1.35;">Study Landing Page &amp; TAG — Design Option</div>
           <div style="font-size:13px; color:#64748B; line-height:1.65; margin:0 0 20px;">Comparison of two landing page design options — left-nav-based vs. compact dashboard — arriving at a final information architecture for study navigation, tagging, and the activity panel.</div>
           <span style="font-size:12px; font-weight:600; color:#C08010; letter-spacing:0.04em;">View Design Review →</span>
@@ -509,6 +776,87 @@
   <span style="color:var(--color-border); font-size:13px; padding:0 16px;">|</span>
   <a href="tel:+918655128455" style="font-size:13px; font-weight:400; color:var(--color-text-primary); text-decoration:none;">+91 86551 28455</a>
 </div>
+
+<script>
+  (function () {
+    var track = document.getElementById('galleryTrack');
+    var dotsWrap = document.getElementById('galleryDots');
+    var counter = document.getElementById('galleryCounter');
+    if (!track) return;
+
+    var slides = track.querySelectorAll('.gallery-slide');
+    var total = slides.length;
+    var index = 0;
+
+    for (var i = 0; i < total; i++) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'gallery-dot';
+      dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+      dot.addEventListener('click', (function (idx) {
+        return function () { galleryGoTo(idx); };
+      })(i));
+      dotsWrap.appendChild(dot);
+    }
+
+    function render() {
+      track.style.transform = 'translateX(-' + (index * 100) + '%)';
+      var dots = dotsWrap.querySelectorAll('.gallery-dot');
+      dots.forEach(function (d, i) { d.classList.toggle('is-active', i === index); });
+      counter.textContent = (index + 1) + ' / ' + total;
+    }
+
+    window.galleryGoTo = function (i) {
+      index = (i + total) % total;
+      render();
+    };
+
+    window.galleryMove = function (delta) {
+      galleryGoTo(index + delta);
+    };
+
+    render();
+  })();
+
+  (function () {
+    var navIds = ['section-ican', 'section-thinking', 'section-aithinking', 'section-casestudies', 'section-gallery', 'section-beyond'];
+    var links = document.querySelectorAll('#topbandNav .topband-link');
+    var topband = document.querySelector('.topband');
+
+    function docTop(el) {
+      return el.getBoundingClientRect().top + window.pageYOffset;
+    }
+
+    function onScroll() {
+      var offset = (topband ? topband.offsetHeight : 0) + 40;
+      var scrollY = window.pageYOffset + offset;
+      var current = navIds[0];
+
+      navIds.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && docTop(el) <= scrollY) current = id;
+      });
+
+      var atBottom = window.innerHeight + window.pageYOffset >= document.body.scrollHeight - 2;
+      if (atBottom) current = navIds[navIds.length - 1];
+
+      links.forEach(function (a) {
+        var href = a.getAttribute('href').replace('#', '');
+        a.classList.toggle('is-active', href === current);
+      });
+    }
+
+    links.forEach(function (a) {
+      a.addEventListener('click', function () {
+        links.forEach(function (l) { l.classList.remove('is-active'); });
+        a.classList.add('is-active');
+      });
+    });
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
 
 </body>
 </html>

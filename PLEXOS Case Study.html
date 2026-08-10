@@ -9,7 +9,7 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  body { background: #F1F5F9; padding-bottom: 60px; }
+  body { background: #EFF6FF; padding-bottom: 60px; }
 
   /* ── Topband ── */
   .topband {
@@ -227,7 +227,7 @@
     border: 1px solid #E2E8F0;
     box-shadow: 0 4px 16px rgba(15,23,42,0.08);
   }
-  .cs-screenshot img { width: 100%; display: block; }
+  .cs-screenshot img, .cs-screenshot video { width: 100%; display: block; }
 
   .cs-screenshot-pair {
     display: grid;
@@ -387,7 +387,7 @@
   /* ── Right-side sticky nav ── */
   .page-nav-title {
     position: fixed;
-    top: 86px;
+    top: 116px;
     right: 20px;
     width: 176px;
     padding: 0 12px 12px;
@@ -412,10 +412,10 @@
 
   .page-nav {
     position: fixed;
-    top: 168px;
+    top: 198px;
     right: 20px;
     width: 176px;
-    max-height: calc(100vh - 184px);
+    max-height: calc(100vh - 214px);
     overflow-y: auto;
     z-index: 90;
     padding: 0 0 8px 0;
@@ -531,17 +531,14 @@
   <div class="topband-text">
     Vishal Mhala
     <p>Senior Product Designer | AI-Powered Enterprise Workflow | Human-AI Collaboration | Agentic Systems</p>
+    <a href="index.html#section-casestudies" style="display:inline-flex; align-items:center; gap:6px; margin-top:8px; text-decoration:none; color:var(--color-text-primary); font-size:13px; font-weight:600;">
+      <span style="font-size:16px; line-height:1;">&larr;</span> Back to Case Studies
+    </a>
   </div>
-  <div style="display:flex; align-items:center; gap:0;">
-    <a href="index.html#section-ican" style="font-size:15px; font-weight:500; color:var(--color-accent); text-decoration:none; letter-spacing:0.01em;">I Can</a>
-    <span style="color:var(--color-border); font-size:15px; padding:0 16px;">|</span>
-    <a href="index.html#section-thinking" style="font-size:15px; font-weight:500; color:var(--color-accent); text-decoration:none; letter-spacing:0.01em;">UX &amp; PM Thinking</a>
-    <span style="color:var(--color-border); font-size:15px; padding:0 16px;">|</span>
-    <a href="index.html#section-aithinking" style="font-size:15px; font-weight:500; color:var(--color-accent); text-decoration:none; letter-spacing:0.01em;">AI Thinking &amp; Tool</a>
-    <span style="color:var(--color-border); font-size:15px; padding:0 16px;">|</span>
-    <a href="index.html#section-casestudies" style="font-size:15px; font-weight:500; color:var(--color-accent); text-decoration:none; letter-spacing:0.01em;">Case Studies</a>
-    <span style="color:var(--color-border); font-size:15px; padding:0 16px;">|</span>
-    <a href="index.html#section-beyond" style="font-size:15px; font-weight:500; color:var(--color-accent); text-decoration:none; letter-spacing:0.01em;">Design Review</a>
+  <div class="cs-tabs">
+      <a href="PLEXOS Case Study.html" class="cs-tab active">PLEXOS</a>
+      <a href="Merck Case Study.html" class="cs-tab">Merck</a>
+      <a href="Amgen Case Study.html" class="cs-tab">Amgen</a>
   </div>
 </div>
 
@@ -579,7 +576,9 @@
   <p class="cs-body">PLEXOS Cloud is a Software-as-a-Service platform that enables energy market participants, utilities, system operators, planners, and analysts to model, simulate, optimize, and analyze power systems through a cloud-based environment. The platform provides scalable computation, collaboration capabilities, centralized data management, scenario analysis, and visualization tools to support energy market and transmission planning decisions.</p>
 
   <div class="cs-screenshot">
-    <img src="images/plexos/PLEXOS Overview.png" alt="PLEXOS Cloud Overview">
+    <video autoplay loop muted playsinline>
+      <source src="https://www.dropbox.com/scl/fi/o52vnat7s6uv8vlenjx6l/PLEXOS_Cloud_Case_Study_Highlight-2.mp4?rlkey=h0e81pdv5vhw1mvksxfw2a7f6&st=slvq3ki9&dl=1" type="video/mp4">
+    </video>
   </div>
 
   <div class="cs-tags">

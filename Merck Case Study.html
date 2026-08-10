@@ -1,9 +1,16 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merck VaccineIQ — iPad Application Design Case Study</title>
 <link rel="stylesheet" href="assets/css/font style.css">
 <link rel="stylesheet" href="assets/css/button.css">
 <style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body { background: #EFF6FF; padding-bottom: 60px; }
+
   .topband {
     display: flex;
     justify-content: space-between;
@@ -35,21 +42,18 @@
   <div class="topband-text">
     Vishal Mhala
     <p>Senior Product Designer | AI-Powered Enterprise Workflow | Human-AI Collaboration | Agentic Systems</p>
+    <a href="index.html#section-casestudies" style="display:inline-flex; align-items:center; gap:6px; margin-top:8px; text-decoration:none; color:var(--color-text-primary); font-size:13px; font-weight:600;">
+      <span style="font-size:16px; line-height:1;">&larr;</span> Back to Case Studies
+    </a>
   </div>
-  <div style="display:flex; align-items:center; gap:0;">
-    <a href="index.html#section-ican" style="font-size:15px; font-weight:500; color:var(--color-accent); text-decoration:none; letter-spacing:0.01em;">I Can</a>
-    <span style="color:var(--color-border); font-size:15px; padding:0 16px;">|</span>
-    <a href="index.html#section-thinking" style="font-size:15px; font-weight:500; color:var(--color-accent); text-decoration:none; letter-spacing:0.01em;">UX &amp; PM Thinking</a>
-    <span style="color:var(--color-border); font-size:15px; padding:0 16px;">|</span>
-    <a href="index.html#section-aithinking" style="font-size:15px; font-weight:500; color:var(--color-accent); text-decoration:none; letter-spacing:0.01em;">AI Thinking &amp; Tool</a>
-    <span style="color:var(--color-border); font-size:15px; padding:0 16px;">|</span>
-    <a href="index.html#section-casestudies" style="font-size:15px; font-weight:500; color:var(--color-accent); text-decoration:none; letter-spacing:0.01em;">Case Studies</a>
-    <span style="color:var(--color-border); font-size:15px; padding:0 16px;">|</span>
-    <a href="index.html#section-beyond" style="font-size:15px; font-weight:500; color:var(--color-accent); text-decoration:none; letter-spacing:0.01em;">Design Review</a>
+  <div class="cs-tabs">
+      <a href="PLEXOS Case Study.html" class="cs-tab">PLEXOS</a>
+      <a href="Merck Case Study.html" class="cs-tab active">Merck</a>
+      <a href="Amgen Case Study.html" class="cs-tab">Amgen</a>
   </div>
 </div>
 
-<div id="merck-overview" style="width:900px; max-width:100%; background:white; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); padding:40px 48px; box-sizing:border-box; margin:24px auto 0; scroll-margin-top:60px;">
+<div id="merck-overview" style="width:900px; max-width:100%; background:#fff; border-radius:10px; border:1px solid #E2E8F0; padding:40px 48px; box-sizing:border-box; margin:24px auto 0; scroll-margin-top:60px;">
 
   <h1 style="font-size:28px; font-weight:700; color:#0F172A; margin:0 0 4px 0;">Merck VaccineIQ</h1>
   <h2 style="font-size:16px; font-weight:400; color:#64748B; margin:0 0 36px 0;">iPad Application Design Case Study</h2>
@@ -96,7 +100,7 @@
 
   .page-nav-title {
     position: fixed;
-    top: 104px;
+    top: 134px;
     right: 20px;
     width: 176px;
     padding: 0 12px 12px;
@@ -121,10 +125,10 @@
 
   .page-nav {
     position: fixed;
-    top: 186px;
+    top: 216px;
     right: 20px;
     width: 176px;
-    max-height: calc(100vh - 202px);
+    max-height: calc(100vh - 232px);
     overflow-y: auto;
     z-index: 90;
     padding: 0 0 8px 0;
@@ -169,9 +173,9 @@
   .cs-card {
     width: 900px;
     max-width: 100%;
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid #E2E8F0;
     padding: 40px 48px;
     box-sizing: border-box;
     margin: 24px auto 0;
