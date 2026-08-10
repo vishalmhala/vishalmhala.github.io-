@@ -237,6 +237,14 @@
   }
   .cs-screenshot-pair .cs-screenshot { margin: 0; }
 
+  .cs-screenshot-trio {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .cs-screenshot-trio .cs-screenshot { margin: 0; }
+
   /* ── Numbered step cards ── */
   .cs-steps { display: flex; flex-direction: column; gap: 12px; margin: 0 0 16px; }
   .cs-step {
@@ -470,6 +478,50 @@
     color: rgba(255,255,255,0.7);
     margin: 0;
   }
+
+  /* ── PDF Modal ── */
+  .pdf-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.65);
+    z-index: 1000;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .pdf-modal-overlay.is-open { display: flex; align-items: center; justify-content: center; }
+  .pdf-modal {
+    background: #fff;
+    width: 100%;
+    max-width: 1200px;
+    height: 100%;
+    max-height: 96vh;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    display: flex;
+    flex-direction: column;
+  }
+  .pdf-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid #E2E8F0;
+    flex-shrink: 0;
+  }
+  .pdf-modal-header span { font-size: 14px; font-weight: 600; color: #0F172A; }
+  .pdf-modal-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    line-height: 1;
+    color: #64748B;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+  .pdf-modal-close:hover { color: #0F172A; }
+  .pdf-modal iframe { flex: 1; width: 100%; border: none; }
 </style>
 </head>
 <body>
@@ -496,7 +548,7 @@
 <!-- ══════════════════════════════════════
      1. OVERVIEW
 ══════════════════════════════════════ -->
-<div class="cs-card" style="margin-top:32px;">
+<div class="cs-card" id="plexos-overview" style="margin-top:32px;">
   <span class="cs-label">Project Overview</span>
   <h1 class="cs-h1">PLEXOS Cloud &mdash; Energy Market Simulation &amp; Planning Platform</h1>
   <p class="cs-sub">SaaS Platform for Power System Optimization &nbsp;&middot;&nbsp; End-to-End UX Redesign</p>
@@ -552,7 +604,7 @@
 <!-- ══════════════════════════════════════
      2. PROBLEM STATEMENT
 ══════════════════════════════════════ -->
-<div class="cs-card">
+<div class="cs-card" id="plexos-research">
   <span class="cs-label">UX Research</span>
   <h2 class="cs-h2">Problem Statement</h2>
   <p class="cs-body">PLEXOS Cloud users &mdash; energy planners, transmission analysts, and market operators &mdash; faced a platform that had evolved from a legacy desktop application into a cloud environment without fundamental rethinking of its UX architecture. This created a systemic gap between the complexity of the domain and the usability of the tool.</p>
@@ -654,6 +706,73 @@
         <div class="cs-step-title">Survey (n=50)</div>
         <div class="cs-step-desc">Deployed a structured survey to the broader user base covering feature importance, task frequency, satisfaction scores, and workflow preferences. Results were used to validate and prioritize interview findings at scale.</div>
       </div>
+    </div>
+  </div>
+
+  <p class="cs-section-head">Example Research Artifact &mdash; Contextual Interview Guide</p>
+  <p class="cs-body">Each contextual interview followed a semi-structured guide covering background, daily workflow, tooling, collaboration patterns, and pain points &mdash; ensuring consistent, comparable data across all 12 sessions while leaving room to probe unexpected findings.</p>
+  <p class="cs-body"><a href="#" onclick="document.getElementById('interviewGuideModal').classList.add('is-open'); return false;" style="color:var(--color-accent); font-weight:600; text-decoration:none;">View Interview Guide &rarr;</a></p>
+
+  <div class="pdf-modal-overlay" id="interviewGuideModal" onclick="if(event.target===this) this.classList.remove('is-open');">
+    <div class="pdf-modal">
+      <div class="pdf-modal-header">
+        <span>Interview Guide</span>
+        <button type="button" class="pdf-modal-close" onclick="document.getElementById('interviewGuideModal').classList.remove('is-open');" aria-label="Close">&times;</button>
+      </div>
+      <iframe src="images/plexos/TIM/TIM Interview Guide/Interview Guide_v4_jonell.pdf" title="Interview Guide"></iframe>
+    </div>
+  </div>
+
+  <div class="cs-screenshot-pair">
+    <div class="cs-screenshot">
+      <img src="images/plexos/TIM/TIM Interview Guide/INTERVIEW-G-01.jpg" alt="Contextual Interview Guide &mdash; Page 1">
+    </div>
+    <div class="cs-screenshot">
+      <img src="images/plexos/TIM/TIM Interview Guide/INTERVIEW-G-02.jpg" alt="Contextual Interview Guide &mdash; Page 2">
+    </div>
+  </div>
+
+  <p class="cs-section-head">Example Research Artifact &mdash; Tim, Transmission Planner Persona</p>
+  <p class="cs-body">Synthesizing findings from the contextual interviews, I developed detailed personas to align stakeholders around who we were designing for. Tim represents the transmission planner segment &mdash; a 10-year veteran who trusts the physics-driven rigor of his current workflow but is held back by fragmented tooling and manual data wrangling.</p>
+  <p class="cs-body"><a href="#" onclick="document.getElementById('personaTimModal').classList.add('is-open'); return false;" style="color:var(--color-accent); font-weight:600; text-decoration:none;">View Persona &rarr;</a></p>
+
+  <div class="pdf-modal-overlay" id="personaTimModal" onclick="if(event.target===this) this.classList.remove('is-open');">
+    <div class="pdf-modal">
+      <div class="pdf-modal-header">
+        <span>Persona &mdash; Tim</span>
+        <button type="button" class="pdf-modal-close" onclick="document.getElementById('personaTimModal').classList.remove('is-open');" aria-label="Close">&times;</button>
+      </div>
+      <iframe src="images/plexos/TIM/TIM Persona/Persona Tim.pdf" title="Persona Tim"></iframe>
+    </div>
+  </div>
+
+  <div class="cs-screenshot">
+    <img src="images/plexos/TIM/TIM Persona/TIM-PERSONA.jpg" alt="Tim &mdash; Transmission Planner Persona">
+  </div>
+
+  <p class="cs-section-head">Example Research Artifact &mdash; Timothy (ISO) Persona Storyboard</p>
+  <p class="cs-body">To ground the contextual interviews in real workflows, I built persona storyboards mapping each participant's end-to-end process. Below is the storyboard developed for Timothy, an ISO transmission planner, tracing his workflow from receiving a new assignment through submitting proposals to the committee.</p>
+  <p class="cs-body"><a href="#" onclick="document.getElementById('timStoryboardModal').classList.add('is-open'); return false;" style="color:var(--color-accent); font-weight:600; text-decoration:none;">View Storyboard &rarr;</a></p>
+
+  <div class="pdf-modal-overlay" id="timStoryboardModal" onclick="if(event.target===this) this.classList.remove('is-open');">
+    <div class="pdf-modal">
+      <div class="pdf-modal-header">
+        <span>Timothy (ISO) Persona Storyboard</span>
+        <button type="button" class="pdf-modal-close" onclick="document.getElementById('timStoryboardModal').classList.remove('is-open');" aria-label="Close">&times;</button>
+      </div>
+      <iframe src="images/plexos/TIM/TIM-SB/Timothy_ISO_Storyboards - Copy.pdf" title="Timothy ISO Persona Storyboard"></iframe>
+    </div>
+  </div>
+
+  <div class="cs-screenshot-trio">
+    <div class="cs-screenshot">
+      <img src="images/plexos/TIM/TIM-SB/Tim-SB-01.jpg" alt="Timothy ISO Persona Storyboard &mdash; Page 1">
+    </div>
+    <div class="cs-screenshot">
+      <img src="images/plexos/TIM/TIM-SB/Tim-SB-02.jpg" alt="Timothy ISO Persona Storyboard &mdash; Page 2">
+    </div>
+    <div class="cs-screenshot">
+      <img src="images/plexos/TIM/TIM-SB/Tim-SB-03.jpg" alt="Timothy ISO Persona Storyboard &mdash; Narrative">
     </div>
   </div>
 </div>
@@ -872,6 +991,24 @@
     <li><strong>Comparison:</strong> Scenario comparison needed a clearer entry point &mdash; "Compare Runs" was more intuitive than "Compare"</li>
     <li><strong>Onboarding:</strong> The in-product checklist significantly reduced time-to-first-simulation for new users</li>
   </ul>
+
+  <p class="cs-section-head">Example Research Artifact &mdash; Usability Test Report</p>
+  <p class="cs-body">Findings from all 5 sessions were compiled into a detailed usability test report covering task success rates, time-on-task, satisfaction scores, and prioritized recommendations.</p>
+  <p class="cs-body"><a href="#" onclick="document.getElementById('usabilityReportModal').classList.add('is-open'); return false;" style="color:var(--color-accent); font-weight:600; text-decoration:none;">View Test Report &rarr;</a></p>
+
+  <div class="pdf-modal-overlay" id="usabilityReportModal" onclick="if(event.target===this) this.classList.remove('is-open');">
+    <div class="pdf-modal">
+      <div class="pdf-modal-header">
+        <span>MM Properties Grid Concept Test Report</span>
+        <button type="button" class="pdf-modal-close" onclick="document.getElementById('usabilityReportModal').classList.remove('is-open');" aria-label="Close">&times;</button>
+      </div>
+      <iframe src="images/plexos/Usability Testing/MM Properties Grid Concept Test Report_v6- - Copy.pdf" title="MM Properties Grid Concept Test Report"></iframe>
+    </div>
+  </div>
+
+  <div class="cs-screenshot">
+    <img src="images/plexos/Usability Testing/Test Report Model Management Properties Grid Concept %232.png" alt="Model Management Properties Grid Concept Test Report">
+  </div>
 </div>
 
 <!-- ══════════════════════════════════════
@@ -918,9 +1055,20 @@
 
   <p class="cs-section-head">User Journey Map</p>
   <p class="cs-body">The journey map traced Timothy's experience from opening PLEXOS to publishing a completed study &mdash; covering 7 stages: Launch, Model Selection, Data Input, Configuration, Simulation Run, Results Review, and Report Export. Emotional lows clustered at Data Input (lost in nested menus), Configuration (irrelevant settings), and Results Review (forced export to Excel).</p>
+  <p class="cs-body"><a href="#" onclick="document.getElementById('journeyMapModal').classList.add('is-open'); return false;" style="color:var(--color-accent); font-weight:600; text-decoration:none;">View Journey Map &rarr;</a></p>
+
+  <div class="pdf-modal-overlay" id="journeyMapModal" onclick="if(event.target===this) this.classList.remove('is-open');">
+    <div class="pdf-modal">
+      <div class="pdf-modal-header">
+        <span>Journey Map &mdash; Tim</span>
+        <button type="button" class="pdf-modal-close" onclick="document.getElementById('journeyMapModal').classList.remove('is-open');" aria-label="Close">&times;</button>
+      </div>
+      <iframe src="images/plexos/TIM/TIM Journey Map/Journey Map_Tim_v1.pdf" title="Journey Map Tim"></iframe>
+    </div>
+  </div>
 
   <div class="cs-screenshot">
-    <img src="images/plexos/PLEXOS Data.png" alt="PLEXOS Data &mdash; Current State">
+    <img src="images/plexos/TIM/TIM Journey Map/Journey Map_Tim_v1.png" alt="Timothy Journey Map &mdash; Current State">
   </div>
 </div>
 
@@ -987,7 +1135,7 @@
 <!-- ══════════════════════════════════════
      12. SOLUTION
 ══════════════════════════════════════ -->
-<div class="cs-card">
+<div class="cs-card" id="plexos-solution">
   <span class="cs-label">Solution</span>
   <h2 class="cs-h2">6 Design Opportunities</h2>
   <p class="cs-body">Research findings and the process flow analysis surfaced six high-impact design opportunities &mdash; each with a clear proposed solution and measurable expected impact:</p>
@@ -1224,6 +1372,23 @@
   </table>
 
   <div class="cs-callout">Card sort results showed <strong>78% agreement</strong> on top-level groupings when participants were given the 6-category structure for closed sorting validation &mdash; significantly above the 60% threshold typically used to confirm IA validity.</div>
+
+  <p class="cs-section-head">Example Research Artifact &mdash; Card Sorting Results</p>
+  <p class="cs-body"><a href="#" onclick="document.getElementById('cardSortingModal').classList.add('is-open'); return false;" style="color:var(--color-accent); font-weight:600; text-decoration:none;">View Card Sorting &rarr;</a></p>
+
+  <div class="pdf-modal-overlay" id="cardSortingModal" onclick="if(event.target===this) this.classList.remove('is-open');">
+    <div class="pdf-modal">
+      <div class="pdf-modal-header">
+        <span>Card Sorting &mdash; MM User Testing</span>
+        <button type="button" class="pdf-modal-close" onclick="document.getElementById('cardSortingModal').classList.remove('is-open');" aria-label="Close">&times;</button>
+      </div>
+      <iframe src="images/plexos/Card Sorting/MM User testing.pdf" title="MM User testing"></iframe>
+    </div>
+  </div>
+
+  <div class="cs-screenshot">
+    <img src="images/plexos/Card Sorting/MM User testing.png" alt="Card Sorting &mdash; MM User Testing">
+  </div>
 </div>
 
 <!-- ══════════════════════════════════════
@@ -1377,7 +1542,7 @@
 <!-- ══════════════════════════════════════
      19. RESULTS
 ══════════════════════════════════════ -->
-<div class="cs-card">
+<div class="cs-card" id="plexos-results">
   <span class="cs-label">Results</span>
   <h2 class="cs-h2">Measured Outcomes</h2>
   <p class="cs-body">Following the initial release of the redesigned model setup workflow and navigation structure, we measured results over a 90-day period across key behavioral and satisfaction metrics using Pendo and in-app surveys.</p>
@@ -1605,7 +1770,7 @@
 <!-- ══════════════════════════════════════
      22. KEY TAKEAWAY
 ══════════════════════════════════════ -->
-<div class="cs-card">
+<div class="cs-card" id="plexos-takeaway">
   <span class="cs-label">Key Takeaway</span>
   <h2 class="cs-h2">Key Takeaway</h2>
   <div class="cs-callout" style="font-size:16px; line-height:1.8;">
@@ -1726,6 +1891,14 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   })();
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.pdf-modal-overlay.is-open').forEach(function (m) {
+        m.classList.remove('is-open');
+      });
+    }
+  });
 </script>
 
 </body>
